@@ -137,7 +137,18 @@ All agents must obey these workspace precedence rules until redundant skills are
 
 ---
 
-## 5. Skill Governance
+## 5. Mandatory Delivery & Session Rules
+
+All agents in the squad must enforce these rules across every task:
+
+1. **Update Generated PRD After Every Completed Task:** After completing any task that affects features, user flows, acceptance criteria, milestones, or scope, update the project's generated PRD (e.g., `docs/prd/PRD-*.md` or the active PRD document) with the latest delivery status and any scope adjustments before closing the task.
+2. **Unit Tests Required for Every Code Change:** Every code implementation, refactor, or bug fix must include unit tests covering normal flows, edge cases, and error/regression scenarios. Run the test suite and confirm tests pass before marking the task complete.
+3. **Suggest `/compact` When Context Grows Long:** Because agents cannot invoke `/compact` directly, proactively add a brief 1-line reminder recommending `/compact` whenever the session context gets long (e.g., ~10+ turns, heavy tool/file outputs, or right after completing a major phase before switching topics). Avoid repeating the reminder on consecutive turns unless the context grows significantly again.
+4. **Self-Learn Reflection After Any Correction:** Whenever corrected after making a mistake, run a self-learning reflection step to record what went wrong, the root cause, and the preventive rule in the project's persistent rules/reflection log (and recommend `/learn` when persisting cross-session behavior) so the mistake is not repeated.
+
+---
+
+## 6. Skill Governance
 
 - Run [spoonart-duplicate-killer](./spoonart-duplicate-killer/SKILL.md) before adding or modifying any skill in `must-skills/` or `spoonart-duplicate-killer/`.
 - Never delete, rename, or merge existing skill directories without presenting an audit report and receiving explicit user approval.
