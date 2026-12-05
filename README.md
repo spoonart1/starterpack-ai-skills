@@ -1,4 +1,4 @@
-# must-skills: AI Development Starter Pack & Multi-Agent Squad
+# starterpack-ai-skills: AI Development Starter Pack & Multi-Agent Squad
 
 **`must-skills/`** is a production-ready **software development starter pack** for AI coding agents (Google Antigravity, Claude Code, Cursor, and compatible agent runtimes). It bundles **21 curated engineering skills** inside [./must-skills](./must-skills), a pre-configured **7-agent engineering squad** ([./AGENTS.md](./AGENTS.md) and [./.agents](./.agents)), and the root skill-governance engine **[spoonart-duplicate-killer](./spoonart-duplicate-killer/SKILL.md)** to keep prompt context lean and conflict-free.
 
@@ -108,7 +108,7 @@ All orchestration contracts, recommended Gemini models, and skill precedence rul
 Clone this repository and copy `must-skills/`, `spoonart-duplicate-killer/`, `.agents/`, and `AGENTS.md` into your project root so your workspace immediately discovers all 22 skills and the 7-agent squad:
 
 ```bash
-git clone https://github.com/spoonart1/duplicate-killer.git /tmp/skills-starter-pack
+git clone https://github.com/spoonart1/starterpack-ai-skills.git /tmp/skills-starter-pack
 
 # Copy starter pack into your project root
 cp -R /tmp/skills-starter-pack/must-skills ./must-skills
@@ -126,7 +126,7 @@ rm -rf /tmp/skills-starter-pack
 Install all skills globally so every workspace on your machine can load them automatically:
 
 ```bash
-git clone https://github.com/spoonart1/duplicate-killer.git /tmp/skills-starter-pack
+git clone https://github.com/spoonart1/starterpack-ai-skills.git /tmp/skills-starter-pack
 mkdir -p ~/.gemini/config/skills
 
 cp -R /tmp/skills-starter-pack/must-skills/* ~/.gemini/config/skills/
@@ -140,7 +140,7 @@ rm -rf /tmp/skills-starter-pack
 Copy only the domain directories your project needs into `.agents/skills/`:
 
 ```bash
-git clone https://github.com/spoonart1/duplicate-killer.git /tmp/skills-starter-pack
+git clone https://github.com/spoonart1/starterpack-ai-skills.git /tmp/skills-starter-pack
 mkdir -p .agents/skills
 
 # Example A: Web Frontend + Supabase + QA

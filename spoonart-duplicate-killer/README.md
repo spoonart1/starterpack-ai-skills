@@ -5,10 +5,13 @@ A meta-engineering skill to audit, analyze, and eliminate duplicate or overlappi
 ## Installation
 
 ```bash
-# Clone directly into your project's skills directory
-git clone https://github.com/spoonart1/duplicate-killer.git .agents/skills/spoonart-duplicate-killer
+# Clone the starter pack repository and copy spoonart-duplicate-killer into your project's skills directory
+git clone https://github.com/spoonart1/starterpack-ai-skills.git /tmp/starterpack-ai-skills
+mkdir -p .agents/skills
+cp -R /tmp/starterpack-ai-skills/spoonart-duplicate-killer .agents/skills/spoonart-duplicate-killer
+rm -rf /tmp/starterpack-ai-skills
 ```
 
 See full documentation:
-- [SKILL.md](file:///Volumes/Work/skills-collection/spoonart-duplicate-killer/SKILL.md)
-- [Root README.md](file:///Volumes/Work/skills-collection/README.md)
+- [SKILL.md](./SKILL.md)
+- [Root README.md](../README.md)
