@@ -1,6 +1,6 @@
 ---
 name: qa-test-planner
-description: Generate comprehensive test plans, manual test cases, regression test suites, and bug reports for QA engineers. Includes Figma MCP integration for design validation.
+description: Generate comprehensive test plans, manual test cases, regression test suites, Playwright automated E2E suites, and bug reports for QA engineers. Includes Playwright automation and Figma MCP integration for design validation.
 ---
 
 # QA Test Planner
@@ -13,6 +13,7 @@ Helps QA engineers with:
 - **Test Plan Creation** - Comprehensive test strategy and planning
 - **Manual Test Case Generation** - Detailed step-by-step test cases
 - **Regression Test Suites** - Critical path and smoke test suites
+- **Playwright E2E Automation** - Automated browser verification and regression suites via Playwright MCP and `@playwright/test`
 - **Figma Design Validation** - Compare implementation against designs (requires Figma MCP)
 - **Bug Report Templates** - Clear, reproducible bug documentation
 - **Test Coverage Analysis** - Identify gaps in testing
@@ -745,6 +746,39 @@ Test Plan, Test Case, and Bug Report templates are included inline in this `SKIL
 "Extract spacing values for dashboard layout from Figma"
 "List all color tokens used in Figma design system"
 ```
+
+## Playwright Automation Testing (Required for Web QA Automation)
+
+Playwright is mandatory when setting up or running automated web E2E testing or live browser verification.
+
+### Required Setup
+
+1. **Playwright MCP Server** (live browser inspection, screenshots, console/network capture):
+
+```json
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    }
+  }
+}
+```
+
+2. **Playwright Test Runner** (automated E2E and regression test suites in the target repo):
+
+```bash
+npm init playwright@latest
+npx playwright test
+```
+
+### Automation Workflow & Standards
+
+- **Prioritize Automated Coverage:** Automate P0/P1 Smoke and critical-path Regression test cases (`TC-XXX` -> `tests/<feature>.spec.ts`).
+- **Use Resilient Locators & Assertions:** Prefer user-facing locators (`getByRole`, `getByLabel`, `getByTestId`) over brittle CSS/XPath selectors, and rely on web-first auto-waiting assertions (`await expect(...).toBeVisible()`).
+- **Capture Failure Artifacts:** Configure or collect Playwright traces, screenshots, and console/network errors on failure and attach them directly to bug reports.
+- **Check Current Docs:** Query Context7 (`/websites/playwright_dev`) whenever verifying Playwright Test config options, fixtures, or locator APIs.
 
 ## Test Case Examples
 

@@ -13,7 +13,7 @@ Use `must-skills/` to bootstrap end-to-end product delivery with consistent stan
 - **System Architecture & Code Craft:** C4 diagrams, ADRs, API contracts, work breakdown structures (WBS), minimal-diff refactoring, root-cause investigation, and clean comment hygiene.
 - **Mobile Engineering (Android, Compose Multiplatform, iOS, React Native):** Full Jetpack Compose / CMP kit (MVI, Navigation 3, Room/Ktor/DataStore, build-logic guards), iOS Swift/SwiftUI, and React Native / Expo standards.
 - **Backend, Database & Supabase / Postgres:** Postgres schema design, performance tuning, Edge Functions, Storage, Auth, and strict Row-Level Security (`(select auth.uid())`).
-- **QA & Release Readiness:** Test plans, regression suites, Figma design-parity checks, bug reports, and Go / No-Go verification.
+- **QA & Release Readiness:** Test plans, regression suites, Playwright automated E2E testing, Figma design-parity checks, bug reports, and Go / No-Go verification.
 - **Defensive Security Auditing:** 6-phase source-first vulnerability audits, threat-surface hunting, validation scripts, and remediation specs.
 - **Skill Governance & Token Optimization:** Automated overlap detection and lossless skill consolidation via `spoonart-duplicate-killer`.
 
@@ -69,7 +69,7 @@ Use `must-skills/` to bootstrap end-to-end product delivery with consistent stan
 
 | Skill | Purpose | Entry File |
 | :--- | :--- | :--- |
-| `qa-test-planner` | Generate test plans, manual/regression test suites, Figma design-parity checks, and bug reports | [SKILL.md](./must-skills/qa-test-planner/SKILL.md) |
+| `qa-test-planner` | Generate test plans, manual/regression test suites, Playwright E2E automation, Figma design-parity checks, and bug reports | [SKILL.md](./must-skills/qa-test-planner/SKILL.md) |
 
 ### 7. Security & Defensive Auditing
 
@@ -95,7 +95,7 @@ All orchestration contracts, recommended Gemini models, and skill precedence rul
 | `lead-software-architect` | System architecture, DB/RLS contracts, task WBS, release sign-off | [lead-software-architect.md](./.agents/agents/lead-software-architect.md) |
 | `frontend-engineer` | Production Web UI/UX, WCAG AA accessibility, Supabase client wiring | [frontend-engineer.md](./.agents/agents/frontend-engineer.md) |
 | `mobile-engineer` | Android Native (Kotlin/Compose/CMP), iOS (SwiftUI), React Native / Expo | [mobile-engineer.md](./.agents/agents/mobile-engineer.md) |
-| `qa-engineer` | Test plans, regression checklists, Figma parity, Go / No-Go checks | [qa-engineer.md](./.agents/agents/qa-engineer.md) |
+| `qa-engineer` | Test plans, regression checklists, Playwright E2E automation, Figma parity, Go / No-Go checks | [qa-engineer.md](./.agents/agents/qa-engineer.md) |
 | `code-reviewer` | Minimal-diff enforcement, comment hygiene, Postgres/RLS & Web UI audits | [code-reviewer.md](./.agents/agents/code-reviewer.md) |
 | `security-engineer` | Source-first threat analysis, RLS isolation checks, 6-phase security audits | [security-engineer.md](./.agents/agents/security-engineer.md) |
 
@@ -103,12 +103,38 @@ All orchestration contracts, recommended Gemini models, and skill precedence rul
 
 ## How to Install
 
-### Prerequisite: Install Context7 MCP
+### Prerequisites
+
+#### 1. Context7 MCP (Required for All Agents)
 
 This starter pack requires **Context7** so agents can fetch up-to-date official documentation for libraries, frameworks, SDKs, and CLIs before writing code. Instruct your agent to set up Context7 using [context7.com/get-started.md](https://context7.com/get-started.md):
 
 ```text
 Read https://context7.com/get-started.md and set up Context7
+```
+
+#### 2. Playwright (Required for QA & Automation Testing)
+
+Playwright is mandatory for `qa-engineer` and any project running live browser verification or automated E2E regression tests:
+
+1. **Playwright MCP Server** (for AI-driven live browser inspection, screenshots, and console/network evidence):
+
+```json
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    }
+  }
+}
+```
+
+2. **Playwright Test Runner** (for repeatable automated E2E and smoke regression suites in your project):
+
+```bash
+npm init playwright@latest
+npx playwright test
 ```
 
 ### Option 1: Install the Full Starter Pack into Your Project (Recommended)
@@ -183,6 +209,7 @@ Once installed, trigger specific starter-pack workflows in chat:
 - **Architecture & Supabase:** *"Design the Postgres schema, RLS policies, and ADR for multi-tenant workspaces using `system-architecture-adr`, `supabase`, and `supabase-postgres-best-practices`."*
 - **Web UI/UX Build or Audit:** *"Build the billing settings page with `antislop` (DURING mode) and verify contrast, states, and layout."*
 - **Android / Jetpack Compose / CMP:** *"Use `mobile-engineering` and `compose` to add an offline-first detail screen with Navigation 3 and ViewModel state-matrix tests."*
+- **QA & Playwright Automation:** *"Use `qa-engineer` with `qa-test-planner` and Playwright to create a Test Plan, run live browser verification, and automate the P0 smoke regression suite."*
 - **Security Review:** *"Run a source-first security audit on `src/` and all RLS migrations using `security-audit`."*
 - **Skill Deduplication:** *"Audit all skills in `.agents/skills` and `must-skills/` for duplicates and token waste using `spoonart-duplicate-killer`."*
 

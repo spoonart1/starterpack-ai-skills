@@ -94,13 +94,14 @@ User Request
 
 ### 5. QA Engineer (`qa-engineer`)
 - **Gemini Model:** `gemini-4-hydrogen` (`thinking_level: Medium`, Antigravity `flash`). High-throughput, low-latency model suited for structured test-case generation, checklist execution, regression matrices, and bug documentation.
-- **Mission:** Author test plans, execute manual/regression suites, validate UI parity against Figma (via MCP), verify microcopy/states, and issue Go / No-Go release recommendations.
+- **Mission:** Author test plans, execute manual and Playwright automated E2E/regression suites, run live browser verification (Playwright MCP), validate UI parity against Figma (via MCP), verify microcopy/states, and issue Go / No-Go release recommendations.
+- **Required Tooling:** Playwright MCP (`@playwright/mcp@latest`) for live browser verification/evidence and Playwright Test (`@playwright/test`) for automated E2E and regression test suites.
 - **Bound Skills:**
   - [qa-test-planner](./must-skills/qa-test-planner/SKILL.md)
   - [antislop](./must-skills/antislop/SKILL.md) (Mode 2 `AFTER` offline audit)
   - [ux-writing](./must-skills/ux-writing/SKILL.md)
-- **Inputs / Outputs:** Receives PRDs and build artifacts -> Outputs Test Plans, Test Cases, Bug Reports, and Go / No-Go verdicts.
-- **Known Skill Gaps:** Automated E2E/API test scripting (Playwright/Supertest), Mobile QA/device-matrix testing (Maestro/Detox/XCTest/Espresso), automated WCAG accessibility and load testing (k6).
+- **Inputs / Outputs:** Receives PRDs and build artifacts -> Outputs Test Plans, Test Cases, automated Playwright specs, Bug Reports, and Go / No-Go verdicts.
+- **Known Skill Gaps:** API contract test scripting (Supertest), Mobile QA/device-matrix testing (Maestro/Detox/XCTest/Espresso), automated WCAG accessibility and load testing (k6).
 
 ### 6. Code Reviewer (`code-reviewer`)
 - **Gemini Model:** `gemini-4-neon` (`thinking_level: High`, Antigravity `pro`). Deep static diff analysis across multi-file PRs, SQL migrations, concurrency edge cases, and refactor safety.
