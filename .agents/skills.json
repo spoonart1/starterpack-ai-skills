@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {
+      "path": "must-skills"
+    },
+    {
+      "path": ".",
+      "include_only": ["spoonart-duplicate-killer"]
+    }
+  ]
+}

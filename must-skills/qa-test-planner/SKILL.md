@@ -600,11 +600,7 @@ Expected: All steps complete without errors
 
 ### Generate Test Plan
 
-```bash
-./scripts/generate_test_plan.sh
-```
-
-Interactive workflow for creating comprehensive test plans.
+Use the inline **Test Plan Template** in this skill to create comprehensive test plans.
 
 ### Generate Manual Test Cases
 
@@ -616,11 +612,7 @@ Create manual test cases for features with step-by-step instructions.
 
 ### Build Regression Suite
 
-```bash
-./scripts/build_regression_suite.sh
-```
-
-Create smoke and regression test suites.
+Use the inline **Regression Test Suite** templates in this skill together with `references/regression_testing.md` to build smoke and regression suites.
 
 ### Validate Design with Figma
 
@@ -637,14 +629,14 @@ Create smoke and regression test suites.
 
 Generate structured bug reports with all required details.
 
-### Access Templates
+### Access Templates & References
 
 ```
-references/test_case_templates.md - Various test case formats
-references/bug_report_templates.md - Bug documentation templates
 references/regression_testing.md - Regression testing guide
 references/figma_validation.md - Design validation with Figma MCP
 ```
+
+Test Plan, Test Case, and Bug Report templates are included inline in this `SKILL.md` file (with interactive CLI generators at `./scripts/generate_test_cases.sh` and `./scripts/create_bug_report.sh`).
 
 ## QA Process Workflow
 
