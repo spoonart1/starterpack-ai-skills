@@ -103,6 +103,14 @@ All orchestration contracts, recommended Gemini models, and skill precedence rul
 
 ## How to Install
 
+### Prerequisite: Install Context7 MCP
+
+This starter pack requires **Context7** so agents can fetch up-to-date official documentation for libraries, frameworks, SDKs, and CLIs before writing code. Instruct your agent to set up Context7 using [context7.com/get-started.md](https://context7.com/get-started.md):
+
+```text
+Read https://context7.com/get-started.md and set up Context7
+```
+
 ### Option 1: Install the Full Starter Pack into Your Project (Recommended)
 
 Clone this repository and copy `must-skills/`, `spoonart-duplicate-killer/`, `.agents/`, and `AGENTS.md` into your project root so your workspace immediately discovers all 22 skills and the 7-agent squad:
